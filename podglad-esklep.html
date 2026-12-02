@@ -1,0 +1,931 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Podgląd Magia Złota</title><style>body{margin:0;background:#fff}section{margin-bottom:30px}</style></head><body>
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<div class="gs-page inputs-container-js">
+  <input aria-label="csrf" type="hidden" name="__csrf" value="" />
+  <input aria-label="action" type="hidden" name="__action" value="Cart/Add" />
+  <input aria-label="afterAddingToCart" type="hidden" name="after-adding-to-cart" value="1" />
+  <input aria-label="mainUrl" type="hidden" name="main-url" value="" />
+  <input aria-label="goToCart" type="hidden" name="go-to-cart" value="" />
+  <input aria-label="presentationType" type="hidden" name="presentation-type" id="presentation-type" value=""/>
+  <input aria-label="quantity" class="quantity__field-js" type="hidden" name="quantity" value="1" />
+  <span class="js-product-details__name hidden"></span>
+  <span class="cartAdd-js" data-link="https://azaurum.pl/kolekcja-magia-zlota,3,2731,1572" style="display:none" aria-hidden="true"></span>
+
+  <style>
+    /* ŚWIAT: „Księga legend o złocie” — malowane okładki powieści przygodowych.
+       Noc atramentowa + pergamin + bursztyn. Jedna ciepła rodzina barw, żadnej zieleni. */
+    .gs-page{
+      --ink:#0d1220; --ink-2:#151c2f; --ink-3:#1f2840;
+      --parch:#f5ead0; --parch-2:#ecdcb6; --paper:#fffaf0;
+      --amber:#e3a03a; --honey:#f4c462; --amber-deep:#b46f17;
+      --ox:#8f2d1b; --sepia:#2b1d12; --sepia-2:#5e4630; --rule:rgba(94,70,48,.28);
+      --display:'Alegreya', Georgia, serif;
+      --sans:'Alegreya Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .gs-page, .gs-page *{ box-sizing:border-box; }
+    .gs-page{
+      color:var(--sepia); background:var(--parch);
+      font-family:var(--sans); line-height:1.6; font-size:18px; margin-top:0;
+    }
+    .gs-page ::selection{ background:var(--honey); color:var(--ink); }
+    .gs-page h1, .gs-page h2, .gs-page h3, .gs-page h4{
+      font-family:var(--display); font-weight:800; color:var(--sepia); letter-spacing:0; margin:0; text-wrap:balance;
+    }
+    .gs-page p{ margin:0; }
+    .gs-page ul{ margin:0; padding:0; list-style:none; }
+    .gs-wrap{ max-width:1120px; margin:0 auto; padding:0 20px; }
+    .gs-hero .gs-wrap > *, .gs-story > *, .gs-features > *{ min-width:0; }
+    .gs-sr-only{ position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    /* ---------- masthead ---------- */
+    .gs-masthead{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0; flex-wrap:wrap; }
+    .gs-masthead__contact{ margin-left:auto; text-align:right; font-size:15px; line-height:1.5; color:var(--sepia-2); }
+    .gs-masthead__contact strong{ color:var(--sepia); font-weight:800; }
+    .gs-masthead__contact a{ color:inherit !important; text-decoration:none !important; }
+    .gs-masthead__contact a:hover{ text-decoration:underline !important; text-underline-offset:3px; }
+    @media (max-width:480px){ .gs-masthead{ justify-content:center; } .gs-masthead__contact{ margin-left:0; text-align:center; } }
+
+    /* ---------- hero: Bursztynowa Komnata nocą ---------- */
+    .gs-hero{ position:relative; overflow:hidden; padding:48px 0 40px; background:var(--ink); }
+    .gs-hero__bg{
+      position:absolute; inset:0; z-index:0;
+      background:
+        linear-gradient(90deg, rgba(13,18,32,.9) 0%, rgba(13,18,32,.45) 42%, rgba(13,18,32,.55) 62%, rgba(13,18,32,.92) 100%),
+        linear-gradient(0deg, rgba(13,18,32,.95) 0%, rgba(13,18,32,0) 38%),
+        var(--bg) center 40%/cover no-repeat;
+    }
+    .gs-hero .gs-wrap{
+      position:relative; z-index:1; display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,456px); grid-template-rows:auto 1fr;
+      grid-template-areas:"visual form" "points form"; column-gap:48px; row-gap:0; align-items:start;
+    }
+    .gs-hero__visual{ grid-area:visual; position:relative; width:100%; max-width:520px; margin:0 auto; }
+    .gs-hero__visual img{ display:block; width:100%; height:auto; filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)); }
+    .gs-hero .gs-hero__points{ grid-area:points; padding-top:24px; }
+    .gs-sign{ text-align:center !important; margin:0 0 26px; padding:0 0 22px; border-bottom:1px solid rgba(244,196,98,.3); }
+    .gs-sign__quote{ font-family:var(--display); font-style:italic; font-weight:500; font-size:22px; line-height:1.4; color:var(--parch); max-width:30em; margin:0 auto 6px !important; text-align:center !important; }
+    .gs-sign__img{ display:block; width:200px; max-width:60%; height:auto; margin:0 auto; }
+    .gs-sign__name{ font-size:15px; font-weight:800; letter-spacing:.04em; color:var(--honey); margin:-6px 0 0 !important; text-align:center !important; }
+    .gs-sign__name span{ display:block; font-size:12.5px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:#d9c7a3; }
+    .gs-trust-row{ display:grid !important; grid-template-columns:1fr 1fr; gap:14px 24px !important; font-size:16px; font-weight:500; color:#f3e7cc; text-align:left !important; }
+    .gs-trust-row div{ display:flex !important; align-items:flex-start !important; gap:9px !important; }
+    .gs-trust-row svg{ flex:0 0 auto !important; margin-top:3px; color:var(--amber); width:19px; height:19px; }
+    .gs-trust-row span{ flex:1 1 auto !important; text-align:left !important; }
+    .gs-trust-row strong{ color:var(--honey); }
+    @media (max-width:900px){
+      .gs-hero{ padding:28px 0 28px; }
+      .gs-hero__bg{ background:
+        linear-gradient(180deg, rgba(13,18,32,.35) 0%, rgba(13,18,32,.75) 45%, rgba(13,18,32,.96) 75%),
+        var(--bg) center top/cover no-repeat; }
+      .gs-hero .gs-wrap{ grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-template-areas:"visual" "points" "form"; }
+      .gs-hero__visual{ max-width:460px; }
+      .gs-hero .gs-hero__points{ padding:22px 0 28px; }
+    }
+    @media (max-width:520px){ .gs-trust-row{ grid-template-columns:1fr; } }
+
+    /* ---------- formularz: karta z pergaminu ---------- */
+    .gs-order{
+      grid-area:form; background:var(--paper); border:1px solid var(--amber); border-radius:6px;
+      padding:28px 28px 24px; box-shadow:0 30px 60px -28px rgba(0,0,0,.75), inset 0 0 0 5px var(--paper), inset 0 0 0 6px rgba(180,111,23,.35);
+      text-align:left !important; scroll-margin-top:24px;
+    }
+    .gs-order__decl{ background:var(--parch); border:1px solid var(--rule); border-radius:4px; padding:12px 18px 14px; margin:0 0 22px !important; font-size:12.5px; line-height:1.6; color:var(--sepia-2); text-align:center !important; }
+    .gs-order .gs-order__now{ margin:0 0 6px !important; padding:0 !important; font-family:var(--display); font-size:23px; font-weight:800; letter-spacing:.06em; line-height:1.1 !important; color:var(--ox); text-align:center !important; }
+    .gs-order .gs-order__decl-text{ margin:0 !important; text-align:center !important; }
+    .gs-order .gs-order__fill{ margin:0 0 16px !important; font-family:var(--display); font-size:26px; font-weight:700; line-height:1.2; color:var(--sepia); text-align:center !important; }
+    .gs-order__legend{ margin:0 0 8px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--sepia-2); }
+    .gs-order__grid{ display:grid !important; grid-template-columns:repeat(12,minmax(0,1fr)); gap:14px 12px; margin:0 0 20px; }
+    .gs-f{ grid-column:span 6; min-width:0; }
+    .gs-f--street{ grid-column:span 6; } .gs-f--no{ grid-column:span 3; } .gs-f--apt{ grid-column:span 3; }
+    .gs-f label{ display:block !important; margin:0 0 5px !important; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--sepia-2); text-align:left !important; }
+    .gs-f input[type="text"], .gs-f input[type="email"], .gs-f input[type="tel"]{
+      -webkit-appearance:none !important; appearance:none !important;
+      display:block !important; width:100% !important; height:46px !important; margin:0 !important; padding:0 12px !important;
+      background:#fff !important; border:1px solid rgba(94,70,48,.35) !important; border-radius:3px !important;
+      box-shadow:none !important; font:500 16px/1.2 'Alegreya Sans',-apple-system,BlinkMacSystemFont,sans-serif !important;
+      color:var(--sepia) !important; transition:border-color .15s ease, box-shadow .15s ease;
+    }
+    .gs-f input::placeholder{ color:#8a7358; }
+    .gs-f input:hover{ border-color:rgba(94,70,48,.6) !important; }
+    .gs-f input:focus{ outline:2px solid transparent !important; border-color:var(--amber-deep) !important; box-shadow:0 0 0 3px rgba(227,160,58,.35) !important; }
+    .gs-f input[aria-invalid="true"]{ border-color:#b3261e !important; background:#fdf1ef !important; }
+    .gs-f__err{ margin:4px 0 0 !important; font-size:13px; line-height:1.35; color:#b3261e; text-align:left !important; }
+    .gs-order input{ caret-color:var(--ox); }
+
+    .gs-pay{ display:grid !important; gap:8px; margin:0 0 20px; padding:0; border:0; min-width:0; }
+    .gs-pay__opt{ display:flex !important; align-items:center; gap:12px; margin:0 !important; padding:12px 14px; cursor:pointer; background:#fff; border:1px solid rgba(94,70,48,.3); border-radius:4px; transition:border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
+    .gs-pay__opt:hover{ border-color:rgba(94,70,48,.6); }
+    .gs-pay__opt.is-on{ border-color:var(--amber-deep); background:#fdf3de; box-shadow:0 0 0 1px var(--amber-deep) inset; }
+    .gs-pay__opt:focus-within{ outline:2px solid var(--amber); outline-offset:2px; }
+    .gs-pay__opt input{ flex:none; width:18px; height:18px; margin:0; accent-color:var(--ox); }
+    .gs-pay__logo{ flex:none; width:64px; height:30px; display:flex; align-items:center; justify-content:center; }
+    .gs-pay__logo img{ display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+    .gs-pay__logo--ic{ color:var(--sepia); }
+    .gs-pay__logo--ic svg{ width:44px; height:30px; display:block; }
+    .gs-pay__txt{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; text-align:left !important; }
+    .gs-pay__txt b{ font-size:15.5px; font-weight:700; color:var(--sepia); }
+    .gs-pay__txt small{ font-size:13px; color:var(--sepia-2); }
+    .gs-pay__price{ flex:none; font-size:14px; font-weight:700; color:var(--sepia); white-space:nowrap; }
+
+    .gs-sum{ margin:0 0 18px; padding:0; border-top:1px solid var(--rule); }
+    .gs-sum__row{ display:flex !important; justify-content:space-between; align-items:baseline; gap:16px; padding:8px 0; font-size:15px; line-height:1.4; color:var(--sepia); border-bottom:1px solid rgba(94,70,48,.14); text-align:left !important; font-variant-numeric:tabular-nums; }
+    .gs-sum__row span:first-child{ min-width:0; }
+    .gs-sum__row span:last-child{ flex:none; white-space:nowrap; }
+    .gs-sum__row s{ color:#8a7358; font-size:13px; margin-right:6px; }
+    .gs-sum__total{ display:flex !important; justify-content:space-between; align-items:baseline; gap:16px; padding:14px 0 0; text-align:left !important; }
+    .gs-sum__total span{ font-size:15px; font-weight:700; color:var(--sepia); }
+    .gs-sum__total b{ font-family:var(--display); font-size:32px; line-height:1; font-weight:800; color:var(--ox); font-variant-numeric:lining-nums tabular-nums; }
+
+    .gs-consent{ display:flex !important; align-items:flex-start; gap:10px; margin:0 0 6px !important; cursor:pointer; text-align:left !important; }
+    .gs-consent input{ flex:none; width:18px; height:18px; margin:2px 0 0; accent-color:var(--ox); }
+    .gs-consent span{ font-size:13.5px; line-height:1.5; color:var(--sepia-2); }
+    .gs-consent a{ color:var(--ox); text-decoration:underline; text-underline-offset:2px; }
+    .gs-order__submit{
+      -webkit-appearance:none !important; appearance:none !important;
+      display:flex !important; align-items:center; justify-content:center; width:100% !important; margin:14px 0 0 !important; padding:17px 22px !important;
+      background:var(--amber) !important; color:var(--ink) !important; border:1px solid var(--amber-deep) !important; border-radius:3px !important;
+      font:800 17px/1.2 'Alegreya Sans',sans-serif !important; letter-spacing:.02em; cursor:pointer;
+      box-shadow:0 10px 20px -10px rgba(143,45,27,.6), inset 0 -3px 0 rgba(0,0,0,.12);
+      transition:background-color .2s ease, color .2s ease, transform .15s ease;
+    }
+    .gs-order__submit:hover{ background:var(--ox) !important; border-color:var(--ox) !important; color:var(--parch) !important; transform:translateY(-1px); }
+    .gs-order__submit:active{ transform:translateY(0); }
+    .gs-order__submit:focus-visible{ outline:2px solid var(--ox); outline-offset:3px; }
+    .gs-order__submit[disabled]{ opacity:.7; cursor:progress; transform:none; }
+    .gs-order__note{ margin:10px 0 0 !important; font-size:13px; line-height:1.5; color:var(--sepia-2); text-align:center !important; }
+    .gs-order__phone{ margin:12px 0 0 !important; padding-top:12px; border-top:1px solid var(--rule); font-size:13px; line-height:1.5; color:var(--sepia-2); text-align:center !important; }
+    .gs-order__phone a{ color:var(--ox); font-weight:800; text-decoration:none; white-space:nowrap; }
+    .gs-order__error{ margin:12px 0 0 !important; padding:10px 12px; border-radius:3px; background:#fdf1ef; border:1px solid #b3261e; font-size:14px; line-height:1.45; color:#8a1c16; text-align:left !important; }
+    .gs-order__error[hidden], .gs-f__err[hidden], .gs-sum__row[hidden]{ display:none !important; }
+    @media (max-width:520px){
+      .gs-order{ padding:22px 18px 20px; }
+      .gs-order__grid{ gap:12px 10px; }
+      .gs-f{ grid-column:span 12; } .gs-f--half{ grid-column:span 6; } .gs-f--street{ grid-column:span 12; } .gs-f--no{ grid-column:span 6; } .gs-f--apt{ grid-column:span 6; }
+      .gs-sum__total b{ font-size:27px; }
+      .gs-pay__logo{ width:54px; }
+    }
+
+    /* ---------- CTA ---------- */
+    .lp-btn{ margin:18px 0; text-align:center !important; }
+    .lp-btn .gs-cta{
+      display:inline-flex; align-items:center; justify-content:center; width:100%; text-align:center !important; cursor:pointer;
+      background:var(--amber); color:var(--ink); padding:16px 24px; border-radius:3px; border:1px solid var(--amber-deep);
+      font-family:var(--sans); font-size:16.5px; font-weight:800; letter-spacing:.03em;
+      box-shadow:0 10px 20px -10px rgba(0,0,0,.5), inset 0 -3px 0 rgba(0,0,0,.12);
+      transition:background .2s ease, color .2s ease, transform .15s ease;
+    }
+    .gs-page a.gs-cta, .gs-page a.gs-cta:hover{ text-decoration:none !important; }
+    .lp-btn .gs-cta:hover{ background:var(--ox); border-color:var(--ox); color:var(--parch); transform:translateY(-1px); }
+
+    /* ---------- sekcje ---------- */
+    .gs-section{ padding:64px 0; position:relative; }
+    .gs-section.parch{ background:var(--parch); }
+    .gs-section.alt{ background:var(--parch-2); }
+    .gs-section.dark{ background:var(--ink); color:#efe3c6; }
+    .gs-section.scene{ background:linear-gradient(180deg, rgba(13,18,32,.74) 0%, rgba(13,18,32,.8) 50%, rgba(13,18,32,.9) 100%), var(--bg) center/cover no-repeat; color:#efe3c6; }
+    .gs-section.dark h2, .gs-section.dark h3, .gs-section.dark h4,
+    .gs-section.scene h2, .gs-section.scene h3, .gs-section.scene h4{ color:var(--parch); }
+    .gs-section-head{ max-width:700px; margin:0 auto 38px; text-align:center !important; }
+    .gs-section-head h2{ font-size:clamp(30px,3.6vw,44px); line-height:1.12; text-align:center !important; }
+    .gs-section-head h2::after{ content:""; display:block; width:120px; height:14px; margin:16px auto 0; background:
+      radial-gradient(circle at 50% 50%, var(--amber) 0 4px, transparent 4.5px),
+      linear-gradient(90deg, transparent 0, var(--amber) 0) 0 50%/44px 1px no-repeat,
+      linear-gradient(90deg, var(--amber), var(--amber)) 100% 50%/44px 1px no-repeat; }
+    .gs-section-head__sub{ display:block; font-size:18px; color:var(--sepia-2); margin-top:14px; }
+    .gs-section.dark .gs-section-head__sub, .gs-section.scene .gs-section-head__sub{ color:#d9c7a3; }
+
+    /* ---------- story ---------- */
+    .gs-story{ display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; align-items:center; }
+    .gs-story__photo img{ width:100%; height:auto; display:block; border-radius:4px; box-shadow:0 24px 40px -24px rgba(43,29,18,.6); }
+    .gs-story__copy h2{ font-size:clamp(30px,3.6vw,44px); line-height:1.12; margin-bottom:18px; text-align:left; }
+    .gs-story__copy p{ color:var(--sepia-2); margin:0 0 16px; font-size:18px; text-align:left; max-width:60ch; }
+    .gs-story__copy strong{ color:var(--sepia); }
+    .gs-story blockquote{ margin:22px 0; padding:0; font-family:var(--display); font-size:clamp(24px,2.6vw,30px); font-style:italic; font-weight:700; color:var(--ox); line-height:1.25; text-align:left; }
+    .gs-story__photo--plain img{ border-radius:0; box-shadow:none; max-width:440px; margin:0 auto; }
+
+    /* ---------- legenda komnaty: tryptyk ---------- */
+    .gs-tale{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .gs-tale__item{ position:relative; margin:0; border-radius:4px; overflow:hidden; background:var(--ink-2); aspect-ratio:4/5; box-shadow:0 30px 50px -30px rgba(0,0,0,.8); }
+    .gs-tale__item img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.2s cubic-bezier(.16,1,.3,1); }
+    .gs-tale__item:hover img{ transform:scale(1.04); }
+    .gs-tale__item figcaption{ position:absolute; left:0; right:0; bottom:0; padding:80px 22px 22px; background:linear-gradient(0deg, rgba(13,18,32,.96) 0%, rgba(13,18,32,.75) 55%, rgba(13,18,32,0) 100%); text-align:left !important; }
+    .gs-tale__item b{ display:block; font-family:var(--display); font-size:26px; font-weight:800; line-height:1.15; color:var(--honey); }
+    .gs-tale__item span{ display:block; margin-top:8px; font-size:16px; line-height:1.5; color:#efe3c6; }
+    @media (max-width:860px){
+      .gs-tale{ grid-template-columns:1fr; gap:14px; }
+      .gs-tale__item{ aspect-ratio:3/2; }
+    }
+
+    /* ---------- kolekcja: legendy ---------- */
+    .gs-legends{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
+    .gs-legend{ margin:0; text-align:center !important; }
+    .gs-legend__scene{ position:relative; aspect-ratio:3/4; border-radius:4px; overflow:hidden; background:var(--ink-2); border:1px solid rgba(244,196,98,.35); }
+    .gs-legend__scene > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .gs-legend__scene::after{ content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(13,18,32,.9) 0%, rgba(13,18,32,.2) 45%, rgba(13,18,32,0) 70%); }
+    .gs-legend__coin{ position:relative; z-index:1; display:block; width:74%; margin:-46% auto 0; filter:drop-shadow(0 16px 20px rgba(0,0,0,.65)); transition:transform .6s cubic-bezier(.16,1,.3,1); }
+    .gs-legend:hover .gs-legend__coin{ transform:translateY(-6px) rotate(-3deg); }
+    .gs-legend figcaption{ margin-top:12px; font-family:var(--display); font-size:22px; font-weight:800; line-height:1.15; color:var(--honey); text-align:center !important; }
+    @media (max-width:1000px){ .gs-legends{ grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:28px; } }
+    @media (max-width:640px){
+      .gs-legends{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 12px; }
+      .gs-legend:last-child{ grid-column:1/-1; width:calc(50% - 6px); margin:0 auto; }
+      .gs-legend figcaption{ font-size:19px; }
+    }
+
+    /* ---------- karty cech: tabliczki z księgi ---------- */
+    .gs-features{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .gs-feature{ background:var(--paper); border:1px solid var(--rule); outline:1px solid var(--rule); outline-offset:-7px; border-radius:2px; padding:34px 26px 30px; text-align:center !important; }
+    .gs-feature__ic{ width:60px; height:60px; margin:0 auto 18px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--ink); color:var(--honey); }
+    .gs-feature__ic svg{ width:28px; height:28px; display:block; }
+    .gs-feature h4{ font-size:23px; margin-bottom:10px; text-align:center !important; }
+    .gs-feature p{ font-size:16px; color:var(--sepia-2); line-height:1.55; text-align:center !important; }
+    .gs-feature p strong{ color:var(--ox); }
+
+    /* ---------- kroki ---------- */
+    .gs-steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:26px; position:relative; }
+    .gs-steps::before{ content:""; position:absolute; top:24px; left:8%; right:8%; height:1px; background:var(--amber); opacity:.55; }
+    .gs-step{ text-align:center !important; position:relative; }
+    .gs-step__n{ width:48px; height:48px; border-radius:50%; background:var(--ink); border:1px solid var(--amber); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:800; color:var(--honey); font-size:21px; margin:0 auto 16px; position:relative; z-index:1; }
+    .gs-step h4{ font-size:21px; margin-bottom:8px; color:var(--parch); text-align:center !important; }
+    .gs-step p{ font-size:16px; color:#d9c7a3; text-align:center !important; }
+
+    /* ---------- specyfikacja: etykieta muzealna ---------- */
+    .gs-spec-card{ max-width:580px; margin:0 auto; background:var(--paper); border:3px double rgba(94,70,48,.5); border-radius:2px; }
+    .gs-spec-row{ display:grid; grid-template-columns:190px 1fr; gap:8px; padding:14px 26px; border-bottom:1px solid rgba(94,70,48,.15); font-size:17px; }
+    .gs-spec-row:last-child{ border-bottom:none; }
+    .gs-spec-row .k{ letter-spacing:.06em; color:var(--sepia-2); font-size:13.5px; font-weight:700; text-transform:uppercase; text-align:left; padding-top:2px; }
+    .gs-spec-row .v{ color:var(--sepia); font-weight:700; text-align:left; }
+
+    /* ---------- opinie ---------- */
+    .gs-reviews{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .gs-review{ display:flex; flex-direction:column; background:rgba(13,18,32,.72); border:1px solid rgba(244,196,98,.35); border-radius:4px; padding:26px; text-align:left; }
+    .gs-review__stars{ display:flex; gap:3px; margin-bottom:12px; }
+    .gs-review__stars svg{ width:16px; height:16px; fill:var(--honey); }
+    .gs-review p{ font-family:var(--display); font-style:italic; font-weight:500; font-size:19px; color:#f3e7cc; line-height:1.45; margin:0 0 14px !important; text-align:left; flex:1 1 auto; }
+    .gs-review__author{ margin-top:auto; padding-top:12px; border-top:1px solid rgba(244,196,98,.25); font-size:14px; font-weight:700; color:#d9c7a3; text-align:left; }
+
+    /* ---------- gwarancja ---------- */
+    .gs-guarantee-box{
+      max-width:720px; margin:0 auto; text-align:center !important; border-radius:6px; padding:44px 30px; color:#efe3c6;
+      background:linear-gradient(180deg, rgba(13,18,32,.72), rgba(13,18,32,.88)), var(--bg) center 30%/cover no-repeat;
+      border:1px solid rgba(244,196,98,.4); box-shadow:0 30px 60px -30px rgba(43,29,18,.7);
+    }
+    .gs-guarantee-box .gs-guarantee-ic{ width:60px; height:60px; margin:0 auto 16px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(227,160,58,.16); border:1px solid rgba(244,196,98,.55); color:var(--honey); }
+    .gs-guarantee-box .gs-guarantee-ic svg{ width:30px; height:30px; display:block; }
+    .gs-guarantee-box h3{ color:var(--parch); font-size:32px; margin-bottom:12px; text-align:center !important; }
+    .gs-guarantee-box > p{ color:#d9c7a3; font-size:17px; max-width:540px; margin:0 auto 24px; text-align:center !important; }
+    .gs-guarantee-box .pointers{ display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; max-width:500px; margin:0 auto 6px !important; padding:0 !important; list-style:none !important; }
+    .gs-guarantee-box .point{ display:flex !important; flex-direction:column; align-items:center; justify-content:flex-start; gap:10px; margin:0 !important; padding:0 !important; list-style:none !important; background:none !important; text-align:center !important; }
+    .gs-guarantee-box .point::before, .gs-guarantee-box .point::marker{ content:none !important; display:none !important; }
+    .gs-guarantee-box .point svg{ display:block; width:30px; height:30px; margin:0 auto; color:var(--honey); }
+    .gs-guarantee-box .point .description{ display:block; width:100%; color:#efe3c6; font-size:15px; line-height:1.4; text-align:center !important; }
+    @media (max-width:420px){ .gs-guarantee-box .pointers{ gap:12px; } .gs-guarantee-box .point .description{ font-size:13.5px; } }
+
+    /* ---------- ważna informacja ---------- */
+    .gs-info p{ max-width:720px; margin:0 auto 14px; text-align:center !important; color:var(--sepia-2); font-size:14px; line-height:1.65; }
+    .gs-info .gs-section-head h2::after{ display:none; }
+
+    /* ---------- sticky bar ---------- */
+    .gs-sticky-bar{ position:sticky; bottom:0; z-index:40; background:rgba(13,18,32,.97); border-top:1px solid rgba(244,196,98,.45); box-shadow:0 -8px 20px rgba(0,0,0,.25); }
+    .gs-sticky-bar .gs-wrap{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:11px 20px; }
+    .gs-sticky-bar .gs-sticky-price{ font-weight:700; color:#efe3c6; font-size:15px; line-height:1.3; }
+    .gs-sticky-bar .gs-sticky-price b{ color:var(--honey); font-family:var(--display); font-size:21px; white-space:nowrap; margin-left:4px; }
+    .gs-sticky-bar .gs-sticky-price s{ color:#a8977a; font-size:13px; margin-left:6px; font-weight:400; }
+    .gs-sticky-bar .gs-cta{ background:var(--amber); color:var(--ink) !important; border:1px solid var(--amber-deep); padding:11px 20px; font-size:13.5px; border-radius:3px; cursor:pointer; white-space:nowrap; font-weight:800; text-transform:uppercase; letter-spacing:.05em; transition:background .2s ease, color .2s ease; }
+    .gs-sticky-bar .gs-cta:hover{ background:var(--honey); }
+
+    /* ---------- footer ---------- */
+    .gs-footer{ background:#0a0d17; color:#a8977a; padding:40px 0 24px; font-size:14px; }
+    .gs-footer .gs-footer-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:28px; align-items:start; }
+    .gs-footer .gs-footer-grid > *{ min-width:0; }
+    .gs-footer a{ color:#d9c7a3; text-decoration:none; }
+    .gs-footer a:hover{ color:var(--honey); text-decoration:underline; text-underline-offset:3px; }
+    .gs-footer .gs-footer-col-head{ color:var(--parch); font-weight:800; margin-bottom:10px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+    .gs-footer .gs-footer-col div{ margin-bottom:8px; line-height:1.4; }
+    .gs-footer-social{ display:flex; gap:12px; margin-top:2px; }
+    .gs-footer-social a{ width:36px; height:36px; border-radius:50%; border:1px solid #3a3326; display:flex; align-items:center; justify-content:center; transition:border-color .15s ease; }
+    .gs-footer-social a:hover{ border-color:var(--amber); }
+    .gs-footer-distributor{ margin-top:26px; padding-top:22px; border-top:1px solid #241f17; font-size:12.5px; line-height:1.7; color:#8c7c62; text-align:center !important; }
+    .gs-footer-distributor p{ margin-bottom:10px; text-align:center !important; }
+    .gs-footer-contact{ margin-top:18px; padding-top:18px; border-top:1px solid #241f17; text-align:center !important; font-size:14px; color:#d9c7a3; }
+    .gs-footer-contact a{ color:var(--honey); }
+    .gs-footer-legal{ margin-top:22px; font-size:12.5px; color:#7a6c55; text-align:center !important; }
+    @media (max-width:850px){ .gs-footer .gs-footer-grid{ grid-template-columns:1fr 1fr; } }
+    @media (max-width:520px){ .gs-footer .gs-footer-grid{ grid-template-columns:1fr; } }
+
+    /* ---------- bezpieczne płatności ---------- */
+    .gs-payments{ padding:28px 0 30px !important; text-align:center !important; background:var(--parch) !important; }
+    .gs-payments__title{ margin:0 0 28px !important; line-height:1.4; font-size:14px; font-weight:800; letter-spacing:.25em; text-transform:uppercase; color:var(--sepia); text-align:center !important; }
+    .gs-payments__list{ display:flex !important; flex-wrap:wrap !important; justify-content:center !important; align-items:center !important; gap:20px 40px !important; max-width:1000px; margin:0 auto !important; padding:0; list-style:none; }
+    .gs-payments__list li{ margin:0 !important; padding:0 !important; list-style:none; flex:none !important; background:none !important; }
+    .gs-payments__list li::before{ display:none !important; content:none !important; }
+    .gs-payments__list img{ display:block; height:36px; width:auto; max-width:140px; object-fit:contain; }
+    @media (max-width:600px){ .gs-payments__list{ gap:16px 28px !important; } .gs-payments__list img{ height:28px; } }
+
+    /* ---------- reveal (tylko przesunięcie — treść widoczna nawet bez JS) ---------- */
+    .gs-reveal{ transform:translateY(14px); transition:transform .6s cubic-bezier(.16,1,.3,1); }
+    .gs-reveal.is-visible{ transform:none; }
+    @media (prefers-reduced-motion: reduce){
+      .gs-reveal{ transform:none; transition:none; }
+      .gs-tale__item img, .gs-legend__coin, .gs-f input, .gs-pay__opt, .gs-order__submit{ transition:none; }
+    }
+
+    @media (max-width:760px){
+      .gs-page{ font-size:17px; }
+      .gs-story{ grid-template-columns:1fr; gap:24px; }
+      .gs-reviews{ grid-template-columns:1fr; gap:16px; }
+      .gs-features{ grid-template-columns:1fr; max-width:460px; margin:0 auto; }
+      .gs-steps{ grid-template-columns:repeat(2,1fr); row-gap:30px; }
+      .gs-steps::before{ display:none; }
+      .gs-section{ padding:44px 0; }
+      .gs-spec-row{ grid-template-columns:130px 1fr; padding:13px 18px; font-size:16px; }
+      .gs-sticky-bar .gs-sticky-price s{ display:none; }
+    }
+  </style>
+
+  <div class="gs-wrap">
+    <div class="gs-masthead">
+      <img src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/65cb0b7c-b84c-4c31-9d7e-3d7376f0bb6f.png" alt="AZ Aurum" style="height:80px;width:auto;display:block;">
+      <div class="gs-masthead__contact">
+        <div><a href="tel:+48784622333"><strong>784 622 333</strong></a> · pon–pt, 9:00–17:00</div>
+        <div><a href="mailto:sklep@azaurum-sklep.pl">sklep@azaurum-sklep.pl</a></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="gs-hero">
+    <div class="gs-hero__bg" style="--bg:url('images/legendy/komnata.webp')"></div>
+    <div class="gs-wrap">
+      <h1 class="gs-sr-only">Bursztynowa Komnata – ósmy cud świata na złotej monecie z kolekcji Magia Złota</h1>
+
+      <form class="gs-order" id="zamowienie" novalidate data-product-link="https://azaurum.pl/kolekcja-magia-zlota,3,2731,1572" aria-label="Zamówienie pierwszej monety z kolekcji Magia Złota">
+        <div class="gs-order__decl">
+          <p class="gs-order__now">ZAMÓW JUŻ TERAZ</p>
+          <p class="gs-order__decl-text">Tak, zamawiam złotą monetę „Bursztynowa Komnata” w cenie specjalnej 429 zł. To aż 70 zł zniżki! Jednocześnie rozpoczynam kolekcjonowanie złotych monet z limitowanej kolekcji „Magia Złota”. Kolejne monety – każda w cenie 499 zł – otrzymam w miesięcznych odstępach wraz z rachunkiem do opłacenia. Koszty pakowania i przesyłki: 16,95 zł. Mam 14 dni na zapoznanie się z każdą przesłaną monetą.</p>
+        </div>
+
+        <p class="gs-order__fill">Wypełnij formularz:</p>
+
+        <div class="gs-order__grid">
+          <div class="gs-f gs-f--half"><label for="gs-first">Imię</label><input id="gs-first" name="firstName" type="text" autocomplete="given-name" required aria-describedby="gs-first-err"><p class="gs-f__err" id="gs-first-err" hidden></p></div>
+          <div class="gs-f gs-f--half"><label for="gs-last">Nazwisko</label><input id="gs-last" name="lastName" type="text" autocomplete="family-name" required aria-describedby="gs-last-err"><p class="gs-f__err" id="gs-last-err" hidden></p></div>
+          <div class="gs-f gs-f--street"><label for="gs-street">Ulica</label><input id="gs-street" name="street" type="text" autocomplete="address-line1" required aria-describedby="gs-street-err"><p class="gs-f__err" id="gs-street-err" hidden></p></div>
+          <div class="gs-f gs-f--no"><label for="gs-no">Nr domu</label><input id="gs-no" name="streetNo" type="text" autocomplete="off" required aria-describedby="gs-no-err"><p class="gs-f__err" id="gs-no-err" hidden></p></div>
+          <div class="gs-f gs-f--apt"><label for="gs-apt">Nr mieszk.</label><input id="gs-apt" name="unitNo" type="text" autocomplete="off"></div>
+          <div class="gs-f gs-f--half"><label for="gs-zip">Kod pocztowy</label><input id="gs-zip" name="zipCode" type="text" inputmode="numeric" maxlength="6" placeholder="00-000" autocomplete="postal-code" required aria-describedby="gs-zip-err"><p class="gs-f__err" id="gs-zip-err" hidden></p></div>
+          <div class="gs-f gs-f--half"><label for="gs-city">Miejscowość</label><input id="gs-city" name="city" type="text" autocomplete="address-level2" required aria-describedby="gs-city-err"><p class="gs-f__err" id="gs-city-err" hidden></p></div>
+          <div class="gs-f"><label for="gs-email">E-mail</label><input id="gs-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="gs-email-err"><p class="gs-f__err" id="gs-email-err" hidden></p></div>
+          <div class="gs-f"><label for="gs-phone">Telefon</label><input id="gs-phone" name="phoneNo" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="gs-phone-err"><p class="gs-f__err" id="gs-phone-err" hidden></p></div>
+        </div>
+
+        <fieldset class="gs-pay">
+          <legend class="gs-order__legend">Sposób płatności</legend>
+          <!-- trzy pierwsze opcje to ta sama bramka PayU (id 22); wybór jest tylko informacyjny -->
+          <label class="gs-pay__opt is-on"><input type="radio" name="payment" value="22" data-fee="0" checked><span class="gs-pay__logo"><img src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/9f424695-425a-419a-807c-a283ebb9e645.png" alt="PayU"></span><span class="gs-pay__txt"><b>Bezpieczne płatności</b><small>Karta płatnicza, przelew, Apple Pay, Google Pay</small></span></label>
+          <label class="gs-pay__opt"><input type="radio" name="payment" value="22" data-fee="0"><span class="gs-pay__logo"><img src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/5bd0ae2a-63fa-40f2-bfea-c562c736c30b.png" alt="BLIK"></span><span class="gs-pay__txt"><b>BLIK</b><small>Zapłać szybko i bezpiecznie blikiem</small></span></label>
+          <label class="gs-pay__opt"><input type="radio" name="payment" value="22" data-fee="0"><span class="gs-pay__logo"><img src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/c880337d-2a1a-432c-bbd4-c0b466b81fe7.png" alt="PayPo"></span><span class="gs-pay__txt"><b>Zapłać później</b><small>PayPo, Twisto, BLIK Później</small></span></label>
+          <label class="gs-pay__opt"><input type="radio" name="payment" value="27" data-fee="7.99"><span class="gs-pay__logo gs-pay__logo--ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7z"/><circle cx="6" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg></span><span class="gs-pay__txt"><b>Za pobraniem</b><small>Gotówką lub kartą u kuriera</small></span><span class="gs-pay__price">+7,99 zł</span></label>
+        </fieldset>
+
+        <div class="gs-sum" aria-live="polite">
+          <div class="gs-sum__row"><span>Złota moneta „Bursztynowa&nbsp;Komnata”</span><span><s>499,00 zł</s>429,00 zł</span></div>
+          <div class="gs-sum__row"><span>Pakowanie i przesyłka</span><span>16,95 zł</span></div>
+          <div class="gs-sum__row" id="gs-sum-cod" hidden><span>Płatność za pobraniem</span><span>7,99 zł</span></div>
+          <div class="gs-sum__total"><span>Razem do zapłaty</span><b id="gs-total">445,95 zł</b></div>
+        </div>
+
+        <label class="gs-consent"><input type="checkbox" name="consent" required aria-describedby="gs-consent-err"><span>Tak, zgadzam się z <a href="https://azaurum.pl/ogolne_warunki_umowy_sprzedazy,28" target="_blank" rel="noopener">Ogólnymi Warunkami</a> i zapoznałem się z <a href="https://azaurum.pl/polityka-prywatnosci,13" target="_blank" rel="noopener">Polityką prywatności</a> AZ AURUM.</span></label>
+        <p class="gs-f__err" id="gs-consent-err" hidden></p>
+
+        <button type="submit" class="gs-order__submit"><span class="gs-order__submit-text">Zamawiam i przechodzę do podsumowania</span></button>
+        <p class="gs-order__note">Zamówienie zostanie złożone dopiero po potwierdzeniu w następnym kroku.</p>
+        <p class="gs-order__phone">Zamówienie można złożyć także telefonicznie: <a href="tel:+48784622333">784 622 333</a><br>pon–pt od 9:00 do 17:00</p>
+        <p class="gs-order__error" id="gs-order-error" role="alert" hidden></p>
+      </form>
+
+      <div class="gs-hero__visual">
+        <img src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/41581695-d0e9-436c-a9f2-7328fb528ffd.png" alt="Złota moneta Bursztynowa Komnata z kolekcji Magia Złota – złoto próby 9999, akcesoria gratis">
+      </div>
+
+      <div class="gs-hero__points">
+        <div class="gs-sign">
+          <p class="gs-sign__quote">„Gwarantuję najwyższą jakość i autentyczność każdej monety z tej kolekcji.”</p>
+          <img class="gs-sign__img" src="images/podpisaz.png" alt="Podpis Adama Zielińskiego">
+          <p class="gs-sign__name">Adam Zieliński<span>Prezes AZ Aurum</span></p>
+        </div>
+        <div class="gs-trust-row">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="1.6"/></svg><span>Czyste złoto próby <strong>9999</strong></span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="1.6"/></svg><span>Oficjalna złota moneta kolekcjonerska</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="1.6"/></svg><span>Rabat aż <strong>70 zł</strong> – tylko 429 zł zamiast 499 zł</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="1.6"/></svg><span>Szkatuła kolekcjonerska do kolekcji <strong>GRATIS</strong></span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="1.6"/></svg><span>Limitacja: <strong>5000</strong> kompletnych kolekcji</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- bursztynowa komnata -->
+  <section class="gs-section parch gs-reveal">
+    <div class="gs-wrap">
+      <div class="gs-story">
+        <div class="gs-story__photo">
+          <img src="images/amber-esklep2.jpg" alt="Zbliżenie rewersu złotej monety Bursztynowa Komnata – orzeł na tle bursztynowych paneli" loading="lazy">
+        </div>
+        <div class="gs-story__copy">
+          <h2>Bursztynowa Komnata w&nbsp;czystym złocie</h2>
+          <p>Oficjalna złota moneta kolekcjonerska „Bursztynowa Komnata” – będąca częścią limitowanej kolekcji numizmatycznej „Magia Złota” – upamiętnia na swym rewersie „ósmy cud świata”, jedno z najbardziej niezwykłych dzieł sztuki w historii Europy.</p>
+          <blockquote>To hołd dla historii ziemi polskiej!</blockquote>
+          <p>Stworzona ze „Złota Bałtyku”, unikatowa komnata przez stulecia intrygowała nie tylko swoją zjawiskowością, lecz także skalą przedsięwzięcia oraz aurą tajemnicy, jaka narosła wokół jej zaginięcia. Była symbolem barokowego przepychu i zarazem świadectwem kunsztu rzemieślniczego, którego korzenie w dużej mierze związane są z ziemiami dzisiejszej Polski.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- legenda komnaty -->
+  <section class="gs-section dark gs-reveal">
+    <div class="gs-wrap">
+      <div class="gs-section-head"><h2>Legenda Bursztynowej Komnaty</h2></div>
+      <div class="gs-tale">
+        <figure class="gs-tale__item">
+          <img src="images/legendy/baltyk.webp" alt="Zbieracze bursztynu z sieciami na bałtyckiej plaży o świcie, bursztyn błyszczy w wodorostach" loading="lazy">
+          <figcaption><b>Złoto Bałtyku</b><span>Z&nbsp;bałtyckiego bursztynu powstało dzieło nazwane ósmym cudem świata.</span></figcaption>
+        </figure>
+        <figure class="gs-tale__item">
+          <img src="images/legendy/komnata.webp" alt="Barokowa komnata o ścianach z bursztynu w blasku świec" loading="lazy">
+          <figcaption><b>Barokowy przepych</b><span>Bursztynowe panele, lustra i&nbsp;złocenia lśniące w&nbsp;blasku świec.</span></figcaption>
+        </figure>
+        <figure class="gs-tale__item">
+          <img src="images/legendy/komnata-1945.webp" alt="Nocą na zaśnieżonym dziedzińcu zamku żołnierze ładują skrzynie, z jednej bije bursztynowy blask" loading="lazy">
+          <figcaption><b>Zagadka zaginięcia</b><span>W&nbsp;czasie II wojny światowej komnata zniknęła i&nbsp;jej oryginału nie odnaleziono do dziś.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- kolekcja -->
+  <section class="gs-section scene gs-reveal" style="--bg:url('images/legendy/inkowie.webp')">
+    <div class="gs-wrap">
+      <div class="gs-section-head">
+        <h2>Limitowana kolekcja złotych monet „Magia Złota”</h2>
+        <span class="gs-section-head__sub">Wybierz się w&nbsp;magiczną złotą podróż! Zdobądź Skarb Templariuszy, Złoto Krezusa, Skarby Tutanchamona, Złote Runo, Złoto Inków…</span>
+      </div>
+      <div class="gs-legends">
+        <figure class="gs-legend"><div class="gs-legend__scene"><img src="images/legendy/tutanchamon.webp" alt="" loading="lazy"></div><img class="gs-legend__coin" src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/470bae86-23a0-4617-b7df-323f5f2b8f1a.png" alt="Złota moneta Skarby Tutanchamona z kolekcji Magia Złota" loading="lazy"><figcaption>Skarby Tutanchamona</figcaption></figure>
+        <figure class="gs-legend"><div class="gs-legend__scene"><img src="images/legendy/krezus.webp" alt="" loading="lazy"></div><img class="gs-legend__coin" src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/6e908758-c904-4cd4-b768-670747b37c0f.png" alt="Złota moneta Złoto Krezusa z kolekcji Magia Złota" loading="lazy"><figcaption>Złoto Krezusa</figcaption></figure>
+        <figure class="gs-legend"><div class="gs-legend__scene"><img src="images/legendy/templariusze.webp" alt="" loading="lazy"></div><img class="gs-legend__coin" src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/51f84430-e9c6-4df5-a5aa-07dc935b3acc.png" alt="Złota moneta Skarb Templariuszy z kolekcji Magia Złota" loading="lazy"><figcaption>Skarb Templariuszy</figcaption></figure>
+        <figure class="gs-legend"><div class="gs-legend__scene"><img src="images/legendy/eldorado.webp" alt="" loading="lazy"></div><img class="gs-legend__coin" src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/7d1f4a98-1e84-4bdc-9dab-1fbc09b0b83d.png" alt="Złota moneta El Dorado z kolekcji Magia Złota" loading="lazy"><figcaption>El Dorado</figcaption></figure>
+        <figure class="gs-legend"><div class="gs-legend__scene"><img src="images/legendy/zlote-runo.webp" alt="" loading="lazy"></div><img class="gs-legend__coin" src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/a362ccee-a3bc-4691-a68d-d987c639f5c9.png" alt="Złota moneta Złote Runo z kolekcji Magia Złota" loading="lazy"><figcaption>Złote Runo</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- akcesoria -->
+  <section class="gs-section alt gs-reveal">
+    <div class="gs-wrap">
+      <div class="gs-story">
+        <div class="gs-story__photo gs-story__photo--plain">
+          <img src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/f320ec9d-97e2-41fa-82f2-ca4b9d368d3b.png" alt="Szkatuła kolekcjonerska i certyfikat autentyczności kolekcji Magia Złota" loading="lazy">
+        </div>
+        <div class="gs-story__copy">
+          <h2>Akcesoria kolekcjonerskie GRATIS</h2>
+          <p>Każdej złotej monecie towarzyszy <strong>dedykowany opis</strong>, gwarantujący jej najwyższą jakość oraz potwierdzający czystość i szlachetność kruszcu, a także zawierający fakty i ciekawostki historyczne.</p>
+          <p>Kolekcję wzbogaca <strong>szkatuła kolekcjonerska</strong> do bezpiecznego przechowywania i prezentacji wartościowego zbioru.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- jakość / limitacja -->
+  <section class="gs-section parch gs-reveal">
+    <div class="gs-wrap">
+      <div class="gs-section-head"><h2>Najwyższa jakość mennicza<br>i ścisła limitacja</h2></div>
+      <div class="gs-features">
+        <div class="gs-feature">
+          <div class="gs-feature__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8" stroke-width="1.5"/><path d="M9 12.5l2 2 4-4.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h4>Czyste złoto 9999</h4>
+          <p>Oficjalne złote monety należące do kolekcji zostały wybite w <strong>złocie najwyższej próby 9999</strong>.</p>
+        </div>
+        <div class="gs-feature">
+          <div class="gs-feature__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l2.4 5.2L20 8l-4 4 1 5.8L12 15l-5 2.8 1-5.8-4-4 5.6-.8L12 2z" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+          <h4>Najwyższa jakość mennicza</h4>
+          <p>Każda moneta prezentuje fascynującą opowieść misternie uwiecznioną w złocie, co stanowi o jej wartości nie tylko <strong>inwestycyjnej, ale i kolekcjonerskiej</strong>.</p>
+        </div>
+        <div class="gs-feature">
+          <div class="gs-feature__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M5 8h14M5 16h14" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <h4>Ścisła limitacja</h4>
+          <p>Kolekcja „Magia Złota” jest limitowana do jedynie <strong>5000 kompletnych zestawów</strong> na cały świat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- jak działa kolekcja -->
+  <section class="gs-section scene gs-reveal" style="--bg:url('images/legendy/templariusze.webp')">
+    <div class="gs-wrap">
+      <div class="gs-section-head"><h2>Twoja pasja. Twoja kolekcja.<br>Twój wybór.</h2></div>
+      <div class="gs-steps">
+        <div class="gs-step"><div class="gs-step__n">1</div><h4>Zamawiasz pierwszy złoty numizmat</h4><p>Cena pierwszej monety to 429 zł + 16,95 zł za pakowanie i ubezpieczoną przesyłkę.</p></div>
+        <div class="gs-step"><div class="gs-step__n">2</div><h4>Otrzymujesz kolejny co miesiąc</h4><p>Raz w miesiącu otrzymujesz kolejną złotą monetę z kolekcji w cenie 499 zł.</p></div>
+        <div class="gs-step"><div class="gs-step__n">3</div><h4>Oglądasz spokojnie u siebie w domu</h4><p>Każdą monetę możesz dokładnie obejrzeć i ocenić. Jeśli chcesz ją zachować, po prostu opłacasz załączony rachunek.</p></div>
+        <div class="gs-step"><div class="gs-step__n">4</div><h4>Decydujesz, jak rośnie Twoja kolekcja</h4><p>To Ty decydujesz o kolejnych wysyłkach. Jeśli potrzebujesz więcej czasu, wystarczy nas o tym poinformować — dopasujemy kolejną wysyłkę do Ciebie.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- specyfikacja -->
+  <section class="gs-section parch gs-reveal">
+    <div class="gs-wrap">
+      <div class="gs-section-head">
+        <h2>Specyfikacja monet</h2>
+        <span class="gs-section-head__sub">„Bursztynowa Komnata” oraz pozostałe monety z kolekcji „Magia Złota”</span>
+      </div>
+      <div class="gs-spec-card">
+        <div class="gs-spec-row"><span class="k">Metal</span><span class="v">złoto</span></div>
+        <div class="gs-spec-row"><span class="k">Czystość kruszcu</span><span class="v">9999</span></div>
+        <div class="gs-spec-row"><span class="k">Waga</span><span class="v">1/100 uncji (0,31 g)</span></div>
+        <div class="gs-spec-row"><span class="k">Średnica</span><span class="v">16 mm</span></div>
+        <div class="gs-spec-row"><span class="k">Nominał</span><span class="v">200 dalasi (GMD)</span></div>
+        <div class="gs-spec-row"><span class="k">Kraj</span><span class="v">Gambia</span></div>
+        <div class="gs-spec-row"><span class="k">Jakość</span><span class="v">najwyższa mennicza (prooflike)</span></div>
+        <div class="gs-spec-row"><span class="k">Rant</span><span class="v">ząbkowany</span></div>
+        <div class="gs-spec-row"><span class="k">Nakład kolekcji</span><span class="v">5000 kompletnych zestawów</span></div>
+      </div>
+      <div class="lp-btn" style="max-width:340px; margin:26px auto 0;">
+        <a href="#zamowienie" class="gs-cta js-scroll-to-form">Nie zwlekaj! Zamów teraz!</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- opinie -->
+  <section class="gs-section scene gs-reveal" style="--bg:url('images/legendy/eldorado.webp')">
+    <div class="gs-wrap">
+      <div class="gs-section-head"><h2>Co mówią osoby, które już dołączyły do kolekcji</h2></div>
+      <div class="gs-reviews">
+        <div class="gs-review">
+          <div class="gs-review__stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg></div>
+          <p>„Moneta zrobiła na mnie ogromne wrażenie — detale bursztynowych paneli i orła są wybite bardzo precyzyjnie. Szkatuła prezentuje się elegancko.”</p>
+          <div class="gs-review__author">Sławomir G. Kraków</div>
+        </div>
+        <div class="gs-review">
+          <div class="gs-review__stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg></div>
+          <p>„Zamówienie przyszło szybko. Czekam już na kolejną monetę z serii Magia Złota.”</p>
+          <div class="gs-review__author">Monika W. Warszawa</div>
+        </div>
+        <div class="gs-review">
+          <div class="gs-review__stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg></div>
+          <p>„Jako kolekcjoner numizmatów doceniam jakość wykonania i rzetelny opis historii Bursztynowej Komnaty.”</p>
+          <div class="gs-review__author">Robert P. Bydgoszcz</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ważna informacja -->
+  <section class="gs-section alt gs-info" style="padding:32px 0;">
+    <div class="gs-wrap">
+      <div class="gs-section-head" style="margin:0 auto 14px;"><h2>Ważna informacja</h2></div>
+      <p>Dokonując zakupu złotej monety „Bursztynowa Komnata” w cenie specjalnej 429 zł jednocześnie rozpoczynam kolekcjonowanie monet z kolekcji „Magia Złota”. Kolejne złote monety otrzymam w miesięcznych odstępach, każdą w cenie 499 zł. Koszt pakowania i wysyłki każdej monety to 16,95 zł. Planowana ilość monet wynosi 12. Płatności za kolejne monety dokonam na podstawie rachunku dołączonego do przesyłki.</p>
+      <p>Zbieranie kolekcji mogę przerwać lub zawiesić w dowolnym momencie – wystarczy poinformować o tym AZ Aurum w dogodny sposób (e-mailem lub telefonicznie). Mam 14 dni na zapoznanie się z kolejnymi monetami i przysługuje mi prawo do zwrotu monety w tym okresie. Koszty przesyłki zwrotnej pokrywa zamawiający. Zwrot pieniędzy zostanie dokonany w ciągu 14 dni od otrzymania przez AZ Aurum zwrotu nieuszkodzonej monety. Ze względu na nieustannie rosnące ceny złota AZ Aurum zastrzega sobie możliwość zmiany cen kolejnych monet w kolekcji.</p>
+    </div>
+  </section>
+
+  <!-- gwarancja -->
+  <section class="gs-section parch gs-reveal">
+    <div class="gs-wrap">
+      <div class="gs-guarantee-box" style="--bg:url('images/legendy/zlote-runo.webp')">
+        <div class="gs-guarantee-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke-width="1.8"/><path d="M8.5 12l2.3 2.3L15.5 9.5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Gwarancja bezpieczeństwa</h3>
+        <p>AZ Aurum jest wyłącznym dystrybutorem na Polskę oryginalnych monet z serii „Magia Złota”. Gwarantujemy zarówno najwyższą jakość oferowanych produktów, jak i najwyższy standard obsługi.</p>
+        <ul class="pointers">
+          <li class="point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/><text x="12" y="16.5" font-size="7" font-family="Alegreya Sans, sans-serif" font-weight="800" fill="currentColor" stroke="none" text-anchor="middle">14</text></svg><span class="description">14 dni na decyzję</span></li>
+          <li class="point"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z"/></svg><span class="description">Bezpieczne płatności PayU, BLIK</span></li>
+          <li class="point"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L12 15.9l-5.6 3.1 1.4-6.3L3 8.5l6.4-.6z"/></svg><span class="description">Oficjalna dystrybucja</span></li>
+        </ul>
+        <div class="lp-btn" style="max-width:280px; margin:22px auto 0;">
+          <a href="#zamowienie" class="gs-cta js-scroll-to-form" style="text-transform:uppercase;">Zamawiam</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gs-sticky-bar">
+    <div class="gs-wrap">
+      <div class="gs-sticky-price">Bursztynowa Komnata <b>429 zł</b><s>499 zł</s></div>
+      <a href="#zamowienie" class="gs-cta js-scroll-to-form">Zamawiam</a>
+    </div>
+  </div>
+
+  <section class="gs-payments" aria-label="Bezpieczne płatności">
+    <div class="gs-wrap">
+      <p class="gs-payments__title">Bezpieczne płatności</p>
+      <ul class="gs-payments__list">
+        <li><img src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/6844ba97-4559-4638-a279-bd2da39b177e.png" alt="Tpay"></li>
+        <li><img src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/9f424695-425a-419a-807c-a283ebb9e645.png" alt="Metoda płatności"></li>
+        <li><img src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/c880337d-2a1a-432c-bbd4-c0b466b81fe7.png" alt="Metoda płatności"></li>
+        <li><img src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/5bd0ae2a-63fa-40f2-bfea-c562c736c30b.png" alt="Metoda płatności"></li>
+        <li><img src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/6009ff79-9052-4668-90ab-865c0573d28a.png" alt="Metoda płatności"></li>
+        <li><img src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/1fc4a78a-0ce1-49b3-934c-c5bd85127ab4.png" alt="Metoda płatności"></li>
+        <li><img src="https://us-ms.gr-cdn.com/getresponse-VE20M/photos/3695b124-1fd3-4a67-8a27-f86f1863d97d.png" alt="Metoda płatności"></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="gs-footer">
+    <div class="gs-wrap gs-footer-grid">
+      <div class="gs-footer-col">
+        <div class="gs-footer-col-head">Twoje konto</div>
+        <div><a href="https://azaurum.pl/profil-klienta,6" target="_blank" rel="noopener">Profil klienta</a></div>
+        <div><a href="https://azaurum.pl/logowanie,7" target="_blank" rel="noopener">Logowanie</a></div>
+        <div><a href="https://azaurum.pl/rejestracja,5" target="_blank" rel="noopener">Rejestracja</a></div>
+        <div><a href="https://azaurum.pl/polityka-prywatnosci,13" target="_blank" rel="noopener">Polityka prywatności</a></div>
+        <div><a href="https://azaurum.pl/przypomnienie-hasla,8" target="_blank" rel="noopener">Przypomnienie hasła</a></div>
+        <div><a href="https://azaurum.pl/regulamin_ochrony_danych_osobowych,29" target="_blank" rel="noopener">Regulamin Ochrony Danych Osobowych</a></div>
+        <div><a href="https://azaurum.pl/zasady_przetwarzania_danych_osobowych,30" target="_blank" rel="noopener">Zasady przetwarzania danych osobowych</a></div>
+        <div><a href="https://azaurum.pl/regulamin,11" target="_blank" rel="noopener">Regulamin sklepu internetowego</a></div>
+      </div>
+      <div class="gs-footer-col">
+        <div class="gs-footer-col-head">Zakupy</div>
+        <div><a href="https://azaurum.pl/ogolne_warunki_umowy_sprzedazy,28" target="_blank" rel="noopener">Ogólne Warunki Umowy Sprzedaży</a></div>
+        <div><a href="https://azaurum.pl/wysylka,16" target="_blank" rel="noopener">Wysyłka</a></div>
+        <div><a href="https://azaurum.pl/platnosci,17" target="_blank" rel="noopener">Płatności</a></div>
+        <div><a href="https://azaurum.pl/prawo-do-odstapienia-od-umowy,14" target="_blank" rel="noopener">Prawo do odstąpienia od umowy</a></div>
+        <div><a href="https://azaurum.pl/reklamacje,15" target="_blank" rel="noopener">Zwroty i reklamacje</a></div>
+        <div><a href="https://azaurum.pl/program-lojalnosciowy,25" target="_blank" rel="noopener">Program lojalnościowy</a></div>
+        <div><a href="https://azaurum.pl/klauzula_rodo_osoby_kontaktowe_i_reprezentacja,27" target="_blank" rel="noopener">Klauzula RODO, osoby kontaktowe i reprezentacja</a></div>
+      </div>
+      <div class="gs-footer-col">
+        <div class="gs-footer-col-head">Sklep</div>
+        <div><a href="https://azaurum.pl/o-firmie,10" target="_blank" rel="noopener">O AZ Aurum</a></div>
+        <div><a href="https://azaurum.pl/az-klub,23" target="_blank" rel="noopener">Blog AZ Aurum</a></div>
+        <div><a href="https://azaurum.pl/wyszukiwanie-zaawansowane,18" target="_blank" rel="noopener">Wyszukiwanie zaawansowane</a></div>
+        <div><a href="https://azaurum.pl" target="_blank" rel="noopener">AZ Aurum</a></div>
+        <div><a href="https://azaurum.pl/kontakt,12" target="_blank" rel="noopener">Kontakt</a></div>
+        <div><a href="https://azaurum.pl/az_aurum_-_oficjalna_dystrybucja,34" target="_blank" rel="noopener">AZ Aurum - oficjalna dystrybucja</a></div>
+      </div>
+      <div class="gs-footer-col">
+        <div class="gs-footer-col-head">Odwiedź nas</div>
+        <div class="gs-footer-social">
+          <a href="https://www.facebook.com/AZAurumNumizmatykaAdamZielinski/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M15 8.5h2V5h-2c-2.2 0-4 1.8-4 4v2H9v3.5h2V21h3.5v-6.5H17l.5-3.5h-3V9c0-.6.4-1 1-1z" fill="#d9c7a3"/></svg></a>
+          <a href="https://www.linkedin.com/company/az-aurum" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" stroke="#d9c7a3" stroke-width="1.5"/><rect x="6.7" y="10" width="2" height="7.5" fill="#d9c7a3"/><circle cx="7.7" cy="7" r="1.3" fill="#d9c7a3"/><path d="M11.3 17.5V10h2v1c.5-.7 1.3-1.2 2.4-1.2 1.9 0 3 1.2 3 3.6v4.1h-2v-3.8c0-1-.5-1.7-1.4-1.7-.7 0-1.3.5-1.5 1.2-.1.2-.1.4-.1.7v3.6h-2.4z" fill="#d9c7a3"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCPrjU6z3HeGJ1bWV5cySgaQ/videos" target="_blank" rel="noopener" aria-label="YouTube"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="19" height="12" rx="3" stroke="#d9c7a3" stroke-width="1.5"/><path d="M10.5 9.5l5 2.5-5 2.5v-5z" fill="#d9c7a3"/></svg></a>
+          <a href="https://www.instagram.com/az_aurum/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="#d9c7a3" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="#d9c7a3" stroke-width="1.5"/><circle cx="17" cy="7" r="1.1" fill="#d9c7a3"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="gs-wrap gs-footer-distributor">
+      <p>Oficjalny przedstawiciel i dystrybutor tak znanych mennic i emitentów, jak:</p>
+      <p>Francuska Mennica Państwowa, Kanadyjska Mennica Królewska, Australijska Mennica Królewska, Australijska Mennica Perth, Mennica Ziemi Świętej, Hiszpańska Mennica Królewska, NZ Post – Bank Centralny Nowej Zelandii, Kompania Wschodnioindyjska (The East India Company), MDM Mennica Niemiecka, Mennica Litewska, Ai Mint, The Commonwealth Mint, The Tower Mint, Brytyjska Mennica Królewska.</p>
+    </div>
+    <div class="gs-wrap gs-footer-contact">
+      Biuro Obsługi Klienta: <a href="tel:+48784622333">784 622 333</a> · <a href="mailto:sklep@azaurum-sklep.pl">sklep@azaurum-sklep.pl</a>
+    </div>
+    <div class="gs-wrap gs-footer-legal">© 2026 AZ Aurum. Wszelkie prawa zastrzeżone.</div>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.gs-reveal');
+    if(!('IntersectionObserver' in window) || !els.length){
+      [].forEach.call(els, function(el){ el.classList.add('is-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+      });
+    }, {threshold:0.08});
+    [].forEach.call(els, function(el){ io.observe(el); });
+  })();
+</script>
+
+<script>
+  (function(){
+    var form = document.getElementById('zamowienie');
+    if(!form) return;
+    var page = form.closest('.gs-page');
+    var errBox = document.getElementById('gs-order-error');
+    var btn = form.querySelector('.gs-order__submit');
+    var btnText = btn.querySelector('.gs-order__submit-text');
+    var idleLabel = btnText.textContent;
+    var codRow = document.getElementById('gs-sum-cod');
+    var totalEl = document.getElementById('gs-total');
+    var TPL = 'static-elements/cart/cart.html';
+    var PRICE = 429, SHIPPING = 16.95;
+    var busy = false;
+
+    function pageInput(name){ var el = page.querySelector('input[name="' + name + '"]'); return el ? el.value : ''; }
+    function orderUrl(){ return pageInput('main-url') + pageInput('go-to-cart'); }
+    function csrf(){ return (typeof __CSRF !== 'undefined' && __CSRF) ? __CSRF : pageInput('__csrf'); }
+    function money(n){ return n.toFixed(2).replace('.', ',') + ' zł'; }
+
+    /* ---- płatność: podświetlenie wybranej opcji i suma ---- */
+    function syncPay(){
+      var sel = form.querySelector('input[name="payment"]:checked');
+      [].forEach.call(form.querySelectorAll('.gs-pay__opt'), function(l){ l.classList.toggle('is-on', l.contains(sel)); });
+      var fee = parseFloat(sel.getAttribute('data-fee')) || 0;
+      codRow.hidden = !fee;
+      totalEl.textContent = money(PRICE + SHIPPING + fee);
+    }
+
+    /* ---- kod pocztowy: automatyczny myślnik ---- */
+    var zip = document.getElementById('gs-zip');
+    zip.addEventListener('input', function(){
+      var d = zip.value.replace(/\D/g, '').slice(0, 5);
+      zip.value = d.length > 2 ? d.slice(0, 2) + '-' + d.slice(2) : d;
+    });
+
+    /* ---- walidacja ---- */
+    function normPhone(v){
+      var d = v.replace(/\D/g, '');
+      if(d.length === 11 && d.indexOf('48') === 0) d = d.slice(2);
+      return d;
+    }
+    var rules = {
+      firstName: function(v){ return v.trim().length >= 2 ? '' : 'Podaj imię.'; },
+      lastName:  function(v){ return v.trim().length >= 2 ? '' : 'Podaj nazwisko.'; },
+      street:    function(v){ return v.trim().length >= 2 ? '' : 'Podaj ulicę.'; },
+      streetNo:  function(v){ return v.trim() ? '' : 'Podaj numer domu.'; },
+      zipCode:   function(v){ return /^\d{2}-\d{3}$/.test(v.trim()) ? '' : 'Podaj kod w formacie 00-000.'; },
+      city:      function(v){ return v.trim().length >= 2 ? '' : 'Podaj miejscowość.'; },
+      email:     function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Podaj poprawny adres e-mail.'; },
+      phoneNo:   function(v){ return normPhone(v).length === 9 ? '' : 'Podaj numer telefonu (9 cyfr).'; },
+      consent:   function(v){ return v ? '' : 'Zaznacz zgodę, aby kontynuować.'; }
+    };
+    var order = ['firstName', 'lastName', 'street', 'streetNo', 'zipCode', 'city', 'email', 'phoneNo', 'consent'];
+
+    function setErr(el, msg){
+      var box = document.getElementById(el.getAttribute('aria-describedby'));
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if(box){ box.textContent = msg; box.hidden = !msg; }
+    }
+    function check(el){
+      var msg = rules[el.name](el.type === 'checkbox' ? el.checked : el.value);
+      setErr(el, msg);
+      return !msg;
+    }
+
+    form.addEventListener('change', function(e){
+      if(e.target.name === 'payment') syncPay();
+      if(e.target.name === 'consent' && e.target.getAttribute('aria-invalid') === 'true') check(e.target);
+    });
+    form.addEventListener('input', function(e){
+      if(rules[e.target.name] && e.target.getAttribute('aria-invalid') === 'true') check(e.target);
+    });
+    form.addEventListener('focusout', function(e){
+      if(rules[e.target.name] && e.target.type !== 'checkbox' && e.target.value) check(e.target);
+    });
+
+    /* ---- komunikaty ---- */
+    function hideError(){ errBox.hidden = true; errBox.textContent = ''; }
+    function showError(msg){
+      errBox.textContent = msg + ' ';
+      var a = document.createElement('a');
+      a.href = form.getAttribute('data-product-link');
+      a.textContent = 'Zamów bezpośrednio w sklepie.';
+      a.style.color = '#8a1c16';
+      a.style.textDecoration = 'underline';
+      errBox.appendChild(a);
+      errBox.hidden = false;
+    }
+    function setBusy(on){
+      busy = on;
+      btn.disabled = on;
+      btn.setAttribute('aria-busy', on ? 'true' : 'false');
+      btnText.textContent = on ? 'Przekazuję zamówienie…' : idleLabel;
+    }
+
+    /* ---- zapytania do sklepu (te same, które wysyła koszyk) ---- */
+    function post(url, pairs){
+      var body = new URLSearchParams();
+      pairs.forEach(function(p){ body.append(p[0], p[1]); });
+      return fetch(url, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest' },
+        body: body
+      }).then(function(r){ return r.json(); }).then(function(j){ return j.action || {}; });
+    }
+    function ensureProduct(){
+      if(page.querySelector(':scope > input[name="productId"]')) return Promise.resolve();
+      var link = form.getAttribute('data-product-link');
+      return fetch(link + (link.indexOf('?') > -1 ? '&' : '?') + '__collection=product-details', {
+        credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' }
+      }).then(function(r){ return r.json(); }).then(function(j){
+        var p = j.collection.Product;
+        function add(n, v){ var i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; page.appendChild(i); }
+        (p.Units || []).forEach(function(u){ if((u.Default || u.Id == null) && u.Id != null) add('unitId', u.Id); });
+        add('basic-unit-ratio', p.BasicUnitRatio);
+        add('productId', p.Id);
+        add('price', p.Price);
+      });
+    }
+    function cartPairs(){
+      var pairs = [];
+      [].forEach.call(page.children, function(n){
+        if(n.tagName === 'INPUT' && n.name){ pairs.push([n.name, n.name === 'quantity' ? n.value.replace('.', ',') : n.value]); }
+      });
+      return pairs;
+    }
+    function track(){
+      try{
+        var id = pageInput('productId'), price = pageInput('price'), qty = pageInput('quantity') || '1';
+        var nameEl = page.querySelector('.js-product-details__name');
+        var name = nameEl ? nameEl.textContent : document.title;
+        if(window.dataLayer){ dataLayer.push({ event: 'addToCart', ecommerce: { add: { products: [{ id: id, name: name, price: price, quantity: qty }] } } }); }
+        if(typeof fbq === 'function'){
+          fbq('track', 'AddToCart', { content_ids: id, content_name: name, value: Number(String(price).replace(',', '.')), currency: (typeof __curr !== 'undefined' ? __curr : 'PLN'), quantity: qty, content_type: 'product' });
+        }
+        if(window.ui && ui.updateProductsInCart) ui.updateProductsInCart();
+      }catch(e){}
+    }
+
+    function run(){
+      setBusy(true);
+      var url = orderUrl();
+      var f = form.elements;
+      var addr = [
+        ['__csrf', csrf()],
+        ['email', f.email.value.trim()],
+        ['name', (f.firstName.value.trim() + ' ' + f.lastName.value.trim())],
+        ['zipCode', f.zipCode.value.trim()],
+        ['city', f.city.value.trim()],
+        ['street', f.street.value.trim()],
+        ['streetNo', f.streetNo.value.trim()],
+        ['unitNo', f.unitNo.value.trim()],
+        ['countryCode', 'Polska'],
+        ['phoneNo', normPhone(f.phoneNo.value)],
+        ['__action', 'Order/DeliveryAddressUpdate']
+      ];
+      var payment = form.querySelector('input[name="payment"]:checked').value;
+      function act(action, extra){
+        var pairs = [['__csrf', csrf()], ['__action', action], ['__template', TPL]];
+        return post(url, pairs.concat(extra || []));
+      }
+
+      ensureProduct().then(function(){
+        return post(location.href.split('#')[0], cartPairs());
+      }).then(function(a){
+        if(!a.Result){ throw new Error(a.Message || ''); }
+        track();
+        return act('Order/StepNext')
+          .then(function(){ return act('Order/DeliveryChange', [['id', payment]]); })
+          .then(function(){ return act('Order/StepNext'); })
+          .then(function(){ return post(url, addr); })
+          .then(function(){ return act('Order/StepNext'); })
+          .catch(function(){})
+          .then(function(){ window.location.href = url; });
+      }).catch(function(err){
+        showError((err && err.message) || 'Nie udało się przekazać zamówienia. Spróbuj ponownie za chwilę.');
+        setBusy(false);
+      });
+    }
+
+    /* ---- przyciski "Zamów" w dalszej części strony: przewiń do formularza ---- */
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    [].forEach.call(document.querySelectorAll('.js-scroll-to-form'), function(a){
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        var y0 = window.pageYOffset;
+        form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        if(!reduce){
+          setTimeout(function(){
+            if(window.pageYOffset === y0){ form.scrollIntoView({ behavior: 'auto', block: 'start' }); }
+          }, 600);
+        }
+        if(finePointer){
+          setTimeout(function(){ form.elements.firstName.focus({ preventScroll: true }); }, reduce ? 0 : 450);
+        }
+      });
+    });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(busy) return;
+      hideError();
+      var first = null;
+      order.forEach(function(n){
+        var el = form.elements[n];
+        if(!check(el) && !first) first = el;
+      });
+      if(first){ first.focus(); return; }
+      run();
+    });
+
+    syncPay();
+  })();
+</script>
+
+</body></html>
