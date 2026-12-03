@@ -6,9 +6,6 @@
 
 
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 
 <div class="gs-page inputs-container-js">
   <input aria-label="csrf" type="hidden" name="__csrf" value="" />
@@ -29,8 +26,8 @@
       --parch:#f5ead0; --parch-2:#ecdcb6; --paper:#fffaf0;
       --amber:#e3a03a; --honey:#f4c462; --amber-deep:#b46f17;
       --ox:#8f2d1b; --sepia:#2b1d12; --sepia-2:#5e4630; --rule:rgba(94,70,48,.28);
-      --display:'Alegreya', Georgia, serif;
-      --sans:'Alegreya Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --display:'Gill Sans','Gill Sans MT','Gill Sans Nova',Calibri,'Helvetica Neue',Helvetica,Arial,sans-serif;
+      --sans:'Helvetica Neue',Helvetica,Arial,sans-serif;
     }
     .gs-page, .gs-page *{ box-sizing:border-box; }
     /* motyw sklepu dodaje marginesy sekcjom — zerujemy, żeby nie było pustych pasów */
@@ -41,7 +38,7 @@
     }
     .gs-page ::selection{ background:var(--honey); color:var(--ink); }
     .gs-page h1, .gs-page h2, .gs-page h3, .gs-page h4{
-      font-family:var(--display); font-weight:800; color:var(--sepia); letter-spacing:0; margin:0; text-wrap:balance;
+      font-family:var(--display); font-weight:600; color:var(--sepia); letter-spacing:.01em; margin:0; text-wrap:balance;
     }
     .gs-page p{ margin:0; }
     .gs-page ul{ margin:0; padding:0; list-style:none; }
@@ -114,7 +111,7 @@
       -webkit-appearance:none !important; appearance:none !important;
       display:block !important; width:100% !important; height:46px !important; margin:0 !important; padding:0 12px !important;
       background:#fff !important; border:1px solid rgba(94,70,48,.35) !important; border-radius:3px !important;
-      box-shadow:none !important; font:500 16px/1.2 'Alegreya Sans',-apple-system,BlinkMacSystemFont,sans-serif !important;
+      box-shadow:none !important; font:500 16px/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif !important;
       color:var(--sepia) !important; transition:border-color .15s ease, box-shadow .15s ease;
     }
     .gs-f input::placeholder{ color:#8a7358; }
@@ -156,7 +153,7 @@
       -webkit-appearance:none !important; appearance:none !important;
       display:flex !important; align-items:center; justify-content:center; width:100% !important; margin:14px 0 0 !important; padding:17px 22px !important;
       background:var(--amber) !important; color:var(--ink) !important; border:1px solid var(--amber-deep) !important; border-radius:3px !important;
-      font:800 17px/1.2 'Alegreya Sans',sans-serif !important; letter-spacing:.02em; cursor:pointer;
+      font:800 17px/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif !important; letter-spacing:.02em; cursor:pointer;
       box-shadow:0 10px 20px -10px rgba(143,45,27,.6), inset 0 -3px 0 rgba(0,0,0,.12);
       transition:background-color .2s ease, color .2s ease, transform .15s ease;
     }
@@ -294,7 +291,7 @@
     .gs-review{ display:flex; flex-direction:column; background:rgba(13,18,32,.72); border:1px solid rgba(244,196,98,.35); border-radius:4px; padding:26px; text-align:left; }
     .gs-review__stars{ display:flex; gap:3px; margin-bottom:12px; }
     .gs-review__stars svg{ width:16px; height:16px; fill:var(--honey); }
-    .gs-review p{ font-family:var(--display); font-style:italic; font-weight:500; font-size:19px; color:#f3e7cc; line-height:1.45; margin:0 0 14px !important; text-align:left; flex:1 1 auto; }
+    .gs-review p{ font-family:var(--sans); font-style:normal; font-weight:400; font-size:16.5px; color:#f3e7cc; line-height:1.45; margin:0 0 14px !important; text-align:left; flex:1 1 auto; }
     .gs-review__author{ margin-top:auto; padding-top:12px; border-top:1px solid rgba(244,196,98,.25); font-size:14px; font-weight:700; color:#d9c7a3; text-align:left; }
 
     /* ---------- gwarancja ---------- */
@@ -684,7 +681,7 @@
         <h3>Gwarancja bezpieczeństwa</h3>
         <p>AZ Aurum jest wyłącznym dystrybutorem na Polskę oryginalnych monet z serii „Magia Złota”. Gwarantujemy zarówno najwyższą jakość oferowanych produktów, jak i najwyższy standard obsługi.</p>
         <ul class="pointers">
-          <li class="point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/><text x="12" y="16.5" font-size="7" font-family="Alegreya Sans, sans-serif" font-weight="800" fill="currentColor" stroke="none" text-anchor="middle">14</text></svg><span class="description">14 dni na decyzję</span></li>
+          <li class="point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/><text x="12" y="16.5" font-size="7" font-family="Helvetica, Arial, sans-serif" font-weight="800" fill="currentColor" stroke="none" text-anchor="middle">14</text></svg><span class="description">14 dni na decyzję</span></li>
           <li class="point"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z"/></svg><span class="description">Bezpieczne płatności PayU, BLIK</span></li>
           <li class="point"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L12 15.9l-5.6 3.1 1.4-6.3L3 8.5l6.4-.6z"/></svg><span class="description">Oficjalna dystrybucja</span></li>
         </ul>
