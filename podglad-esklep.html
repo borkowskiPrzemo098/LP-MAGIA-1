@@ -84,8 +84,8 @@
     @media (max-width:900px){
       .gs-hero{ padding:28px 0 28px; }
       .gs-hero__bg{ background:
-        linear-gradient(180deg, rgba(13,18,32,.35) 0%, rgba(13,18,32,.75) 45%, rgba(13,18,32,.96) 75%),
-        var(--bg) center top/cover no-repeat; }
+        linear-gradient(180deg, rgba(13,18,32,.3) 0px, rgba(13,18,32,.7) 360px, var(--ink) 760px),
+        var(--bg) center top/auto 820px no-repeat, var(--ink); }
       .gs-hero .gs-wrap{ grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-template-areas:"visual" "points" "form"; }
       .gs-hero__visual{ max-width:460px; }
       .gs-hero .gs-hero__points{ padding:22px 0 28px; }
@@ -370,6 +370,8 @@
       .gs-section{ padding:44px 0; }
       .gs-spec-row{ grid-template-columns:130px 1fr; padding:13px 18px; font-size:16px; }
       .gs-sticky-bar .gs-sticky-price s{ display:none; }
+      /* ikona Cookiebot w lewym dolnym rogu — przesuwamy treść paska do środka */
+      .gs-sticky-bar .gs-wrap{ justify-content:center; gap:16px; padding:10px 16px 10px 72px; }
     }
   </style>
 
